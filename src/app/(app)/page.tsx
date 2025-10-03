@@ -2,27 +2,50 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { ComparisonChart } from "@/components/dashboard/comparison-chart";
 import { DriverAnalytics } from "@/components/dashboard/driver-analytics";
 import { ForecastChart } from "@/components/dashboard/forecast-chart";
+import { IndiaEnergyMixChart } from "@/components/dashboard/india-energy-mix-chart";
+import { IndiaGenerationChart } from "@/components/dashboard/india-generation-chart";
+import { IndiaMap } from "@/components/dashboard/india-map";
 import { TimeSeriesChart } from "@/components/dashboard/time-series-chart";
-import { WorldMap } from "@/components/dashboard/world-map";
 
 export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-6">
-        <h1 className="text-3xl font-bold font-headline tracking-tight">Global Energy Dashboard</h1>
+        <h1 className="text-3xl font-bold font-headline tracking-tight">Global & India Energy Dashboard</h1>
         
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <Card className="lg:col-span-2">
                 <CardHeader>
-                    <CardTitle>Global Renewable Energy Map</CardTitle>
-                    <CardDescription>Renewable energy metrics by country. Hover over a country for details.</CardDescription>
+                    <CardTitle>India Renewable Energy Map</CardTitle>
+                    <CardDescription>Renewable energy metrics by state in India. Hover for details.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <WorldMap />
+                    <IndiaMap />
                 </CardContent>
             </Card>
             <Card>
                 <CardHeader>
-                    <CardTitle>Time Series Analysis</CardTitle>
+                    <CardTitle>India: Energy Mix</CardTitle>
+                    <CardDescription>Renewable vs. Non-Renewable sources.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <IndiaEnergyMixChart />
+                </CardContent>
+            </Card>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Card>
+                <CardHeader>
+                    <CardTitle>India: Electricity Generation (TWh)</CardTitle>
+                    <CardDescription>Generation by source over the last decade.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <IndiaGenerationChart />
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle>Global Time Series Analysis</CardTitle>
                     <CardDescription>Installed capacity (GW) over the last decade.</CardDescription>
                 </CardHeader>
                 <CardContent>
