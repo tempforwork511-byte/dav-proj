@@ -48,4 +48,4 @@ export const forecastConfig = {
   target: { label: 'Target', color: 'hsl(var(--chart-3))' },
 };
 
-export const countries = ['USA', 'China', 'Germany', 'India', 'Brazil', 'Canada'];
+export const countries = ['India', 'USA', 'China', 'Germany', 'Brazil', 'Canada'];

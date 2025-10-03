@@ -8,7 +8,7 @@ export default function AppLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [region, setRegion] = useState('world');
+  const [region, setRegion] = useState('india');
 
   const handleRegionChange = (newRegion: string) => {
     setRegion(newRegion);

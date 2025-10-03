@@ -13,7 +13,7 @@ interface AppSidebarContentProps {
   region?: string;
 }
 
-export function AppSidebarContent({ onRegionChange, region = 'world' }: AppSidebarContentProps) {
+export function AppSidebarContent({ onRegionChange, region = 'india' }: AppSidebarContentProps) {
   return (
     <div className="flex-1 overflow-auto py-4">
       <div className="space-y-6 px-4">
