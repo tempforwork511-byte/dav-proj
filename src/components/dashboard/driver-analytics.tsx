@@ -11,7 +11,7 @@ import { analyzeAdoptionDrivers } from '@/ai/flows/analyze-adoption-drivers';
 import { Loader2, Wand2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { countries } from '@/lib/data';
+import { countries, timeSeriesData } from '@/lib/data';
 
 const formSchema = z.object({
   country: z.string().min(1, 'Please select a country.'),
@@ -40,6 +40,7 @@ export function DriverAnalytics() {
       const result = await analyzeAdoptionDrivers({
         ...values,
         factors: values.factors.split(',').map(f => f.trim()),
+        data: timeSeriesData,
       });
       setAnalysis(result.insights);
     } catch (error) {
@@ -84,6 +85,19 @@ export function DriverAnalytics() {
                 <FormLabel>Factors</FormLabel>
                 <FormControl>
                   <Input placeholder="e.g., policy, cost, GDP" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+           <FormField
+            control={form.control}
+            name="timePeriod"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Time Period</FormLabel>
+                <FormControl>
+                  <Input placeholder="e.g., 2015-2025" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
