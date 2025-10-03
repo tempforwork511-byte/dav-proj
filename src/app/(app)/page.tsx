@@ -8,22 +8,27 @@ import { IndiaGenerationChart } from "@/components/dashboard/india-generation-ch
 import { IndiaStateChart } from "@/components/dashboard/india-map";
 import { TimeSeriesChart } from "@/components/dashboard/time-series-chart";
 import { WorldMap } from "@/components/dashboard/world-map";
+import { timeSeriesData, comparisonData } from "@/lib/data";
 
 
 interface DashboardPageProps {
   region?: string;
 }
 
-export default function DashboardPage({ region = 'india' }: DashboardPageProps) {
-
+export default function DashboardPage({ region = 'world' }: DashboardPageProps) {
   const isIndia = region === 'india';
   const isWorld = region === 'world';
-  const titleRegion = region.charAt(0).toUpperCase() + region.slice(1);
+  const countryName = region.charAt(0).toUpperCase() + region.slice(1);
+  
+  const singleCountryTimeSeries = isWorld || isIndia ? timeSeriesData : timeSeriesData.map(d => ({
+    year: d.year,
+    [countryName]: d[countryName as keyof typeof d],
+  }));
 
   return (
     <div className="flex flex-col gap-6">
         <h1 className="text-3xl font-bold font-headline tracking-tight">
-          {isIndia ? 'India Energy Dashboard' : `${titleRegion} & Global Energy Overview`}
+          {isIndia ? 'India Energy Dashboard' : `${countryName} & Global Energy Overview`}
         </h1>
         
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -54,7 +59,7 @@ export default function DashboardPage({ region = 'india' }: DashboardPageProps) 
                       <CardDescription>Capacity (GW) by technology type.</CardDescription>
                   </CardHeader>
                   <CardContent>
-                      <ComparisonChart />
+                      <ComparisonChart data={comparisonData} selectedCountry={isWorld ? undefined : countryName} />
                   </CardContent>
               </Card>
             )}
@@ -77,11 +82,11 @@ export default function DashboardPage({ region = 'india' }: DashboardPageProps) 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Card>
                 <CardHeader>
-                    <CardTitle>Global Time Series Analysis</CardTitle>
+                    <CardTitle>{isWorld ? 'Global' : countryName} Time Series Analysis</CardTitle>
                     <CardDescription>Installed capacity (GW) over the last decade.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <TimeSeriesChart />
+                    <TimeSeriesChart data={singleCountryTimeSeries} showAll={isWorld} />
                 </CardContent>
             </Card>
             <Card>

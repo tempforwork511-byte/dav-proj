@@ -1,21 +1,25 @@
 "use client"
 
-import { Line, LineChart, CartesianGrid, XAxis, YAxis, Tooltip } from "recharts"
+import { Line, LineChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend } from "recharts"
 import {
   ChartContainer,
   ChartTooltipContent,
-  ChartConfig
+  ChartConfig,
+  ChartLegend,
+  ChartLegendContent
 } from "@/components/ui/chart"
-import { timeSeriesData, chartConfig } from "@/lib/data"
+import { chartConfig } from "@/lib/data"
 
-export function TimeSeriesChart() {
+export function TimeSeriesChart({ data, showAll = false }: { data: any[], showAll?: boolean }) {
+  const countries = showAll ? ['Germany', 'USA', 'China', 'India'] : Object.keys(data[0] || {}).filter(key => key !== 'year' && key !== 'World');
+
   return (
     <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
       <LineChart
         accessibilityLayer
-        data={timeSeriesData}
+        data={data}
         margin={{
-          top: 5,
+          top: 24,
           right: 10,
           left: 10,
           bottom: 5,
@@ -36,9 +40,10 @@ export function TimeSeriesChart() {
           tickFormatter={(value) => `${value / 1000}k`}
         />
         <Tooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
-        <Line dataKey="Germany" type="monotone" stroke="var(--color-Germany)" strokeWidth={2} dot={false} />
-        <Line dataKey="USA" type="monotone" stroke="var(--color-USA)" strokeWidth={2} dot={false} />
-        <Line dataKey="China" type="monotone" stroke="var(--color-China)" strokeWidth={2} dot={false} />
+        <Legend content={<ChartLegendContent />} />
+        {countries.map(country => (
+          <Line key={country} dataKey={country} type="monotone" stroke={`var(--color-${country})`} strokeWidth={2} dot={false} />
+        ))}
       </LineChart>
     </ChartContainer>
   )
