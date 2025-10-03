@@ -7,7 +7,7 @@ import { IndiaEnergyMixChart } from "@/components/dashboard/india-energy-mix-cha
 import { IndiaGenerationChart } from "@/components/dashboard/india-generation-chart";
 import { IndiaStateChart } from "@/components/dashboard/india-map";
 import { TimeSeriesChart } from "@/components/dashboard/time-series-chart";
-import { WorldMap } from "@/components/dashboard/world-map";
+import { DriverAnalytics } from "@/components/dashboard/driver-analytics";
 import { timeSeriesData, comparisonData } from "@/lib/data";
 
 
@@ -32,15 +32,27 @@ export default function DashboardPage({ region = 'world' }: DashboardPageProps) 
         </h1>
         
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <Card className="lg:col-span-2">
-                <CardHeader>
-                    <CardTitle>{isIndia ? 'India: Renewable Energy by State (GWh)' : 'Global Renewable Energy Map'}</CardTitle>
-                    <CardDescription>{isIndia ? 'Renewable energy generation by state in India. Hover for details.' : 'Select a region from the sidebar to see detailed data.'}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    {isIndia ? <IndiaStateChart /> : <WorldMap />}
-                </CardContent>
-            </Card>
+            {isIndia ? (
+              <Card className="lg:col-span-2">
+                  <CardHeader>
+                      <CardTitle>India: Renewable Energy by State (GWh)</CardTitle>
+                      <CardDescription>Renewable energy generation by state in India. Hover for details.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                      <IndiaStateChart />
+                  </CardContent>
+              </Card>
+            ) : (
+               <Card className="lg:col-span-2">
+                  <CardHeader>
+                      <CardTitle>Driver Analytics</CardTitle>
+                      <CardDescription>AI-powered insights on adoption drivers.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                      <DriverAnalytics />
+                  </CardContent>
+              </Card>
+            )}
             
             {isIndia ? (
               <Card>

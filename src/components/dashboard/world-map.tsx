@@ -2,7 +2,6 @@ import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function WorldMap() {
-    // This component is no longer used on the main dashboard but is kept for potential future use.
     const mapImage = PlaceHolderImages.find(img => img.id === 'world-map');
     
     if (!mapImage) return null;
