@@ -5,7 +5,7 @@ import { Slider } from '@/components/ui/slider';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Separator } from '@/components/ui/separator';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Sun, Wind, Waves } from 'lucide-react';
+import { Sun, Wind, Waves, Mountain } from 'lucide-react';
 import { countries } from '@/lib/data';
 
 export function AppSidebarContent() {
@@ -14,7 +14,7 @@ export function AppSidebarContent() {
       <div className="space-y-6 px-4">
         <div>
           <Label htmlFor="region-selector" className="text-sm font-semibold">Region</Label>
-          <Select>
+          <Select defaultValue="india">
             <SelectTrigger id="region-selector" className="mt-2">
               <SelectValue placeholder="Select region" />
             </SelectTrigger>
@@ -42,17 +42,21 @@ export function AppSidebarContent() {
                 <Checkbox id="tech-hydro" defaultChecked />
                 <Label htmlFor="tech-hydro" className="font-normal flex items-center gap-2"><Waves className="w-4 h-4 text-blue-500" />Hydro</Label>
             </div>
+            <div className="flex items-center space-x-2">
+                <Checkbox id="tech-coal" defaultChecked />
+                <Label htmlFor="tech-coal" className="font-normal flex items-center gap-2"><Mountain className="w-4 h-4 text-gray-500" />Coal</Label>
+            </div>
           </div>
         </div>
 
         <div>
-          <Label htmlFor="time-period" className="text-sm font-semibold">Time Period: 2015-2025</Label>
-          <Slider defaultValue={[2015, 2025]} min={2015} max={2025} step={1} className="mt-4" />
+          <Label htmlFor="time-period" className="text-sm font-semibold">Time Period: 2015-2024</Label>
+          <Slider defaultValue={[2015, 2024]} min={2015} max={2024} step={1} className="mt-4" />
         </div>
 
         <div>
           <Label className="text-sm font-semibold">Metric</Label>
-          <Select defaultValue="capacity">
+          <Select defaultValue="generation">
             <SelectTrigger className="mt-2">
               <SelectValue placeholder="Installed Capacity" />
             </SelectTrigger>
