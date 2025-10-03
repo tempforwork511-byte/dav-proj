@@ -17,7 +17,7 @@ export default function AppLayout({
   // A bit of a hack to pass the state down to the page
   const childrenWithProps = React.Children.map(children, child => {
     if (React.isValidElement(child)) {
-      return React.cloneElement(child, { region, onRegionChange: handleRegionChange } as any);
+      return React.cloneElement(child, { region } as any);
     }
     return child;
   });

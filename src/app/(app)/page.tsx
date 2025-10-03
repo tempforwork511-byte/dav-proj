@@ -8,15 +8,14 @@ import { IndiaGenerationChart } from "@/components/dashboard/india-generation-ch
 import { IndiaStateChart } from "@/components/dashboard/india-map";
 import { TimeSeriesChart } from "@/components/dashboard/time-series-chart";
 import { WorldMap } from "@/components/dashboard/world-map";
-import { useState } from "react";
-import { AppSidebarContent } from "@/components/app-sidebar";
+import { DriverAnalytics } from "@/components/dashboard/driver-analytics";
 
-export default function DashboardPage() {
-  const [region, setRegion] = useState('world');
 
-  const onRegionChange = (newRegion: string) => {
-    setRegion(newRegion);
-  };
+interface DashboardPageProps {
+  region?: string;
+}
+
+export default function DashboardPage({ region = 'world' }: DashboardPageProps) {
 
   return (
     <div className="flex flex-col gap-6">
@@ -84,6 +83,15 @@ export default function DashboardPage() {
                 </CardContent>
             </Card>
         </div>
+         <Card>
+          <CardHeader>
+            <CardTitle>Driver Analytics</CardTitle>
+            <CardDescription>AI-powered insights on adoption drivers.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <DriverAnalytics />
+          </CardContent>
+        </Card>
     </div>
   );
 }
