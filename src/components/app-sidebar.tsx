@@ -8,13 +8,18 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Sun, Wind, Waves, Mountain } from 'lucide-react';
 import { countries } from '@/lib/data';
 
-export function AppSidebarContent() {
+interface AppSidebarContentProps {
+  onRegionChange?: (region: string) => void;
+  region?: string;
+}
+
+export function AppSidebarContent({ onRegionChange, region = 'world' }: AppSidebarContentProps) {
   return (
     <div className="flex-1 overflow-auto py-4">
       <div className="space-y-6 px-4">
         <div>
           <Label htmlFor="region-selector" className="text-sm font-semibold">Region</Label>
-          <Select defaultValue="india">
+          <Select value={region} onValueChange={onRegionChange}>
             <SelectTrigger id="region-selector" className="mt-2">
               <SelectValue placeholder="Select region" />
             </SelectTrigger>
@@ -88,14 +93,20 @@ export function AppSidebarContent() {
   )
 }
 
-export function AppSidebar() {
+
+type AppSidebarProps = {
+    onRegionChange?: (region: string) => void;
+    region?: string;
+};
+
+export function AppSidebar({ onRegionChange, region }: AppSidebarProps) {
   return (
     <aside className="hidden border-r bg-card lg:block">
       <div className="flex h-full max-h-screen flex-col">
         <div className="flex h-14 items-center border-b px-6 lg:h-[60px]">
           <Logo />
         </div>
-        <AppSidebarContent />
+        <AppSidebarContent onRegionChange={onRegionChange} region={region} />
       </div>
     </aside>
   );

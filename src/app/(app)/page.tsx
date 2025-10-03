@@ -1,3 +1,5 @@
+'use client';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ComparisonChart } from "@/components/dashboard/comparison-chart";
 import { DriverAnalytics } from "@/components/dashboard/driver-analytics";
@@ -6,8 +8,17 @@ import { IndiaEnergyMixChart } from "@/components/dashboard/india-energy-mix-cha
 import { IndiaGenerationChart } from "@/components/dashboard/india-generation-chart";
 import { IndiaStateChart } from "@/components/dashboard/india-map";
 import { TimeSeriesChart } from "@/components/dashboard/time-series-chart";
+import { WorldMap } from "@/components/dashboard/world-map";
+import { useState } from "react";
+import { AppSidebarContent } from "@/components/app-sidebar";
 
 export default function DashboardPage() {
+  const [region, setRegion] = useState('world');
+
+  const onRegionChange = (newRegion: string) => {
+    setRegion(newRegion);
+  };
+
   return (
     <div className="flex flex-col gap-6">
         <h1 className="text-3xl font-bold font-headline tracking-tight">Global & India Energy Dashboard</h1>
@@ -15,11 +26,11 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <Card className="lg:col-span-2">
                 <CardHeader>
-                    <CardTitle>India: Renewable Energy by State (GWh)</CardTitle>
-                    <CardDescription>Renewable energy generation by state in India. Hover for details.</CardDescription>
+                    <CardTitle>{region === 'india' ? 'India: Renewable Energy by State (GWh)' : 'Global Renewable Energy Map'}</CardTitle>
+                    <CardDescription>{region === 'india' ? 'Renewable energy generation by state in India. Hover for details.' : 'Select a region from the sidebar to see detailed data.'}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <IndiaStateChart />
+                    {region === 'india' ? <IndiaStateChart /> : <WorldMap />}
                 </CardContent>
             </Card>
             <Card>
