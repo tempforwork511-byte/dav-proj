@@ -2,7 +2,6 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ComparisonChart } from "@/components/dashboard/comparison-chart";
-import { DriverAnalytics } from "@/components/dashboard/driver-analytics";
 import { ForecastChart } from "@/components/dashboard/forecast-chart";
 import { IndiaEnergyMixChart } from "@/components/dashboard/india-energy-mix-chart";
 import { IndiaGenerationChart } from "@/components/dashboard/india-generation-chart";
@@ -65,7 +64,7 @@ export default function DashboardPage() {
             </Card>
         </div>
         
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Card>
                 <CardHeader>
                     <CardTitle>Cross-Country Comparison</CardTitle>
@@ -82,15 +81,6 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent>
                     <ForecastChart />
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader>
-                    <CardTitle>Driver Analytics</CardTitle>
-                    <CardDescription>AI-powered insights on adoption drivers.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <DriverAnalytics />
                 </CardContent>
             </Card>
         </div>
