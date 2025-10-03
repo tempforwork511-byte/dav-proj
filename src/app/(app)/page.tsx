@@ -4,7 +4,7 @@ import { DriverAnalytics } from "@/components/dashboard/driver-analytics";
 import { ForecastChart } from "@/components/dashboard/forecast-chart";
 import { IndiaEnergyMixChart } from "@/components/dashboard/india-energy-mix-chart";
 import { IndiaGenerationChart } from "@/components/dashboard/india-generation-chart";
-import { IndiaMap } from "@/components/dashboard/india-map";
+import { IndiaStateChart } from "@/components/dashboard/india-map";
 import { TimeSeriesChart } from "@/components/dashboard/time-series-chart";
 
 export default function DashboardPage() {
@@ -15,11 +15,11 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <Card className="lg:col-span-2">
                 <CardHeader>
-                    <CardTitle>India Renewable Energy Map</CardTitle>
-                    <CardDescription>Renewable energy metrics by state in India. Hover for details.</CardDescription>
+                    <CardTitle>India: Renewable Energy by State (GWh)</CardTitle>
+                    <CardDescription>Renewable energy generation by state in India. Hover for details.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <IndiaMap />
+                    <IndiaStateChart />
                 </CardContent>
             </Card>
             <Card>
